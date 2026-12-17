@@ -1,9 +1,9 @@
 const config = {
-  title: "Karl-Theodor Pihl | Computer Engineering Student",
+  title: "Karl-Theodor Pihl | Computer Engineering",
   description: {
-    long: "Explore the portfolio of Karl-Theodor Pihl, a computer engineering student at Åbo Akademi University specializing in computational data analytics. Discover projects ranging from PID control simulations to wind tunnel visualizations and developer tools. Let's build something amazing together!",
+    long: "Karl-Theodor Pihl’s portfolio of software projects and academic work in computer engineering, including interactive simulations of PID control and airflow.",
     short:
-      "Portfolio of Karl-Theodor Pihl, a computer engineering student building practical tools and interactive web experiences.",
+      "Karl-Theodor Pihl’s work in computer engineering, data analytics and simulation.",
   },
   keywords: [
     "Karl-Theodor Pihl",
@@ -21,7 +21,6 @@ const config = {
     "PID Lab",
     "Wind Tunnel",
     "FixVault",
-    "Tiny Run Router",
   ],
   author: "Karl-Theodor Pihl",
   email: "teddypihl@outlook.com",
@@ -36,7 +35,7 @@ const config = {
   },
   social: {
     twitter: "https://github.com/teddypihl",
-    linkedin: "https://github.com/teddypihl",
+    linkedin: "https://www.linkedin.com/in/karl-theodor-pihl-bb651a380/",
     instagram: "https://github.com/teddypihl",
     facebook: "https://github.com/teddypihl",
     github: "https://github.com/teddypihl",

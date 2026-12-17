@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { EDUCATION, EXPERIENCE, SkillNames, SKILLS } from "@/data/constants";
+import { config } from "@/data/config";
 import { SectionHeader } from "./section-header";
 import { Badge } from "../ui/badge";
 import { cn } from "@/lib/utils";
@@ -32,7 +33,6 @@ const ExperienceSection = () => {
           <SectionHeader
             id="experience"
             title="Experience"
-            desc="My professional journey."
             className="mb-12 md:mb-20 mt-0"
           />
         </motion.div>
@@ -102,32 +102,36 @@ const ExperienceCard = ({
               </div>
             </div>
             <Badge variant="secondary" className="w-fit font-mono text-xs font-normal">
-              {experience.startDate} – {experience.endDate}
+              {[experience.startDate, experience.endDate].filter(Boolean).join(" – ")}
             </Badge>
           </div>
         </CardHeader>
-        <CardContent className="space-y-6">
+        {experience.description.length > 0 && <CardContent className="space-y-6">
           <ul className="list-disc list-outside ml-4 space-y-2 text-base text-muted-foreground leading-relaxed">
             {experience.description.map((point, i) => (
               <li key={i}>{point}</li>
             ))}
           </ul>
-          <div className="flex flex-wrap gap-2">
-            {experience.skills.map((skillName) => {
-              const skill = SKILLS[skillName as SkillNames];
-              return (
-                <Badge
-                  key={skillName}
-                  variant="outline"
-                  className="gap-2 text-xs font-normal bg-secondary/30 hover:bg-secondary/50 transition-colors border-transparent"
-                >
-                  <img src={skill.icon} alt={skill.label} className="w-3.5 h-3.5 object-contain opacity-80" />
-                  {skill.label}
-                </Badge>
-              );
-            })}
-          </div>
-        </CardContent>
+          {experience.skills.length === 0 ? (
+            <a href={config.social.linkedin} target="_blank" rel="noopener noreferrer" className="inline-block text-sm hover:underline">View LinkedIn profile ↗</a>
+          ) : (
+            <div className="flex flex-wrap gap-2">
+              {experience.skills.map((skillName) => {
+                const skill = SKILLS[skillName as SkillNames];
+                return (
+                  <Badge
+                    key={skillName}
+                    variant="outline"
+                    className="gap-2 text-xs font-normal bg-secondary/30 hover:bg-secondary/50 transition-colors border-transparent"
+                  >
+                    <img src={skill.icon} alt={skill.label} className="w-3.5 h-3.5 object-contain opacity-80" />
+                    {skill.label}
+                  </Badge>
+                );
+              })}
+            </div>
+          )}
+        </CardContent>}
       </Card>
     </motion.div>
   );

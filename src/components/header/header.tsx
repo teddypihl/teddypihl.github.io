@@ -13,7 +13,7 @@ interface HeaderProps {
 }
 
 const NAV_LINKS = [
-  { label: "Projects", href: "projects" },
+  { label: "Academia/Projects", href: "projects" },
   { label: "Experience", href: "experience" },
   { label: "Stack", href: "skills" },
   { label: "Contact", href: "contact" },
@@ -52,7 +52,7 @@ const Header = ({ loader }: HeaderProps) => {
         </Link>
 
         {/* Center: nav links */}
-        <nav className="hidden md:flex items-center gap-1 absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
+        <nav className="hidden md:flex items-center gap-1 lg:absolute lg:left-1/2 lg:top-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2">
           {NAV_LINKS.map((item) => (
             <button
               key={item.href}

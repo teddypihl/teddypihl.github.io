@@ -40,7 +40,7 @@ const HeroSection = () => {
                       "cursor-default font-display sm:text-xl md:text-xl whitespace-nowrap bg-clip-text "
                     )}
                   >
-                    Hi, I am
+                    Hi, I&apos;m
                     <br className="md:hidden" />
                   </p>
                 </BlurIn>
@@ -72,7 +72,7 @@ const HeroSection = () => {
                 <p className={cn(
                   "mt-6 max-w-sm text-sm leading-relaxed text-slate-500 dark:text-zinc-400 font-sans"
                 )}>
-                  I&apos;m a computer engineering student at Åbo Akademi University, graduating before Christmas &apos;26 with a master&apos;s in computational data analytics. I pick up new things fast and I&apos;m actively looking for an engineering / programming job. Here you&apos;ll find everything from PID controller tools to wind tunnel visualizations. Reach out if you want to chat!
+                  I work as a Junior System Specialist at Elisa in Helsinki and study computer engineering at Åbo Akademi University. My master&apos;s focuses on computational data analytics. I like building tools that let you experiment with engineering concepts, from tuning a PID controller to exploring airflow in a virtual wind tunnel.
                 </p>
               </BlurIn>
               <div className="mt-8 flex flex-col gap-3 w-fit">
@@ -84,12 +84,12 @@ const HeroSection = () => {
                           variant={"outline"}
                           className="overflow-hidden"
                         >
-                          Hire Me
+                          Get in touch
                         </Button>
                       </Link>
                     </TooltipTrigger>
                     <TooltipContent side="bottom">
-                      <p>actively looking!</p>
+                      <p>Send me a message</p>
                     </TooltipContent>
                   </Tooltip>
                   <Link

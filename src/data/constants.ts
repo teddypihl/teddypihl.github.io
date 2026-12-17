@@ -202,7 +202,7 @@ export const SKILLS: Record<SkillNames, Skill> = {
 
 export type Experience = {
   id: number;
-  startDate: string;
+  startDate?: string;
   endDate: string;
   title: string;
   company: string;
@@ -211,6 +211,23 @@ export type Experience = {
 };
 
 export const EXPERIENCE: Experience[] = [
+  {
+    id: 5,
+    title: "Thesis Worker",
+    company: "Elomatic",
+    endDate: "Present",
+    description: [],
+    skills: [],
+  },
+  {
+    id: 4,
+    startDate: "Sep 2026",
+    endDate: "Present",
+    title: "Junior System Specialist",
+    company: "Elisa",
+    description: ["Full-time, on-site in Helsinki, Finland."],
+    skills: [],
+  },
   {
     id: 1,
     startDate: "2025",
@@ -277,38 +294,23 @@ export type Education = {
 export const EDUCATION: Education[] = [
   {
     id: 1,
-    startDate: "2021",
-    endDate: "2026",
+    startDate: "2024",
+    endDate: "2027",
     title: "M.Sc. Computer Engineering",
     institution: "Åbo Akademi University",
     description: [
-      "Specializing in Computational Data Analytics, graduating 2026.",
-      "Coursework in mathematics, machine learning, data engineering, automation/control, distributed systems, signal processing, and system safety (STAMP/STPA).",
-      "Building real-world projects applying control theory, data visualization, and full-stack development.",
-    ],
-    skills: [
-      SkillNames.PYTHON,
-      SkillNames.NUMPY,
-      SkillNames.PANDAS,
-      SkillNames.MATLAB,
-      SkillNames.SIGNAL_PROCESSING,
-      SkillNames.CONTROL_SYSTEMS,
-      SkillNames.TIME_SERIES,
-      SkillNames.REACT,
-      SkillNames.TS,
-      SkillNames.GIT,
-      SkillNames.LINUX,
+      "Specialization in computational data analytics.",
     ],
   },
   {
     id: 2,
-    startDate: "2018",
-    endDate: "2019",
-    title: "NCO School · Coastal Jaeger Recon",
-    institution: "Finnish Defence Forces",
+    startDate: "Sep 2021",
+    endDate: "Dec 2025",
+    title: "B.Sc. Computer Engineering",
+    institution: "Åbo Akademi University",
     description: [
-      "Completed 12-month conscript service.",
-      "Specialized as NCO in Coastal Jaeger Recon unit.",
+      "Major grade 4/5 · Thesis grade 5/5",
+      "Studied mathematics, software engineering, cybersecurity, networks, automation, machine learning, data science, signal processing and distributed systems.",
     ],
   },
 ];

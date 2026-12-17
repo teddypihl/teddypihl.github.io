@@ -10,7 +10,6 @@ import {
 import {
   SiDocker,
   SiFastapi,
-  SiLeaflet,
   SiNpm,
   SiPython,
   SiSqlite,
@@ -109,12 +108,6 @@ const PROJECT_SKILLS = {
     fg: "white",
     icon: <SiThreedotjs />,
   },
-  leaflet: {
-    title: "Leaflet",
-    bg: "black",
-    fg: "white",
-    icon: <SiLeaflet />,
-  },
   npm: {
     title: "npm",
     bg: "black",
@@ -140,7 +133,8 @@ export type Project = {
   category: string;
   title: string;
   description: string;
-  src: string;
+  src?: string;
+  tags?: string[];
   screenshots: string[];
   skills: { frontend: Skill[]; backend: Skill[] };
   content: React.ReactNode | any;
@@ -149,6 +143,22 @@ export type Project = {
 };
 
 const projects: Project[] = [
+  {
+    id: "ramso-camera",
+    category: "Embedded systems · Solar power",
+    title: "Ramsö Camera",
+    description: "A solar-powered camera designed to capture three photos a day on Ramsö and send them over 4G to a private website.",
+    tags: ["ESP32-S3", "OV2640", "LTE", "I²C"],
+    screenshots: [],
+    skills: { frontend: [], backend: [] },
+    live: "",
+    content: (
+      <div className="space-y-5 leading-relaxed">
+        <p>A real-time clock schedules three daily photos. If the 4G connection drops, the camera keeps each image on a microSD card until the server confirms receipt.</p>
+        <p>A 50 W solar panel charges a 12 V battery. Sensors monitor power use, battery temperature and conditions inside the enclosure.</p>
+      </div>
+    ),
+  },
   {
     id: "fixvault",
     category: "Dev Tool · CLI · SQLite",
@@ -299,64 +309,6 @@ const projects: Project[] = [
             Adjust wind speed, wing angle, and other parameters on the fly.
             The visualization updates in real time, making it great for
             exploring how aerodynamic changes affect airflow patterns.
-          </p>
-        </div>
-      );
-    },
-  },
-  {
-    id: "tiny-run-router",
-    category: "Maps · Algorithms · FastAPI",
-    title: "Tiny Run Router",
-    description: "Generate running loops on real streets, then drag and re-snap waypoints to the road network.",
-    src: "/assets/projects-screenshots/tiny-run-router/landing.png",
-    screenshots: ["landing.png"],
-    skills: {
-      frontend: [PROJECT_SKILLS.leaflet],
-      backend: [
-        PROJECT_SKILLS.python,
-        PROJECT_SKILLS.fastapi,
-        PROJECT_SKILLS.docker,
-      ],
-    },
-    live: "https://teddypihl.github.io/tiny-run-router/",
-    github: "https://github.com/teddypihl/tiny-run-router",
-    get content() {
-      return (
-        <div>
-          <TypographyP className="font-mono text-2xl text-center">
-            Generate running loops on real streets, then edit and snap back to
-            the road network.
-          </TypographyP>
-          <TypographyP className="font-mono">
-            Tiny Run Router generates circular running routes on real street
-            networks. Built with Python, FastAPI, and OSMnx on the backend, and
-            Leaflet on the frontend, it lets you pick a starting point, choose a
-            target distance, and get a loop optimized for runnable paths — then
-            drag waypoints and re-snap them back to real roads.
-          </TypographyP>
-          <ProjectsLinks live={this.live} repo={this.github} />
-          <TypographyH3 className="my-4 mt-8">Graph Routing</TypographyH3>
-          <p className="font-mono mb-2">
-            Uses OSMnx to fetch real OpenStreetMap road networks and NetworkX
-            to find optimal loop routes that respect actual street topology.
-          </p>
-          <TypographyH3 className="my-4 mt-8">Loop Search</TypographyH3>
-          <p className="font-mono mb-2">
-            Searches for circular routes close to a target distance, avoiding
-            out-and-back paths so every run feels like a proper loop.
-          </p>
-          <TypographyH3 className="my-4 mt-8">Map UX</TypographyH3>
-          <p className="font-mono mb-2">
-            Built with Leaflet for a smooth, interactive map experience. Click
-            to set your start point, view the generated route, and drag
-            waypoints to customize it.
-          </p>
-          <TypographyH3 className="my-4 mt-8">Backend Re-snap</TypographyH3>
-          <p className="font-mono mb-2">
-            After dragging a waypoint, the backend re-snaps it to the nearest
-            valid road node and recalculates the surrounding route segments —
-            keeping the loop on real, runnable paths.
           </p>
         </div>
       );
